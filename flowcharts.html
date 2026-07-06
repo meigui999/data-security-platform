@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据安全平台 - 流程图</title>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      min-height: 100vh;
+    }
+    .header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid #334155;
+      padding: 24px 40px;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .header p { color: #94a3b8; margin-top: 8px; font-size: 14px; }
+    .nav {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 40px;
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      padding: 8px 20px;
+      border: 1px solid #475569;
+      background: transparent;
+      color: #94a3b8;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { border-color: #60a5fa; color: #60a5fa; }
+    .nav-btn.active {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      border-color: transparent;
+      color: #fff;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+    }
+    .chart-section {
+      display: none;
+      animation: fadeIn 0.4s ease;
+    }
+    .chart-section.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .chart-card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+    }
+    .chart-card h2 {
+      font-size: 20px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 8px;
+    }
+    .chart-card .desc {
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+    .mermaid {
+      display: flex;
+      justify-content: center;
+    }
+    .mermaid svg { max-width: 100%; }
+    .legend {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid #334155;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: #94a3b8;
+    }
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>数据安全平台 · 系统流程图</h1>
+    <p>涵盖系统架构、用户认证、资产管理、合规自检、敏感数据识别等核心业务流程</p>
+  </div>
+
+  <div class="nav">
+    <button class="nav-btn active" data-target="arch">系统架构</button>
+    <button class="nav-btn" data-target="auth">用户认证</button>
+    <button class="nav-btn" data-target="asset">资产管理</button>
+    <button class="nav-btn" data-target="compliance">合规自检</button>
+    <button class="nav-btn" data-target="sensitive">敏感数据识别</button>
+    <button class="nav-btn" data-target="storage">文件存储</button>
+  </div>
+
+  <div class="container">
+
+    <div class="chart-section active" id="arch">
+      <div class="chart-card">
+        <h2>系统整体架构</h2>
+        <div class="desc">数据安全平台采用前后端分离架构，Vue 3 前端 + Express 后端 + MySQL 数据库，通过 JWT 实现身份认证，RBAC 实现权限控制。</div>
+        <div class="mermaid">
+graph TB
+    subgraph Frontend["前端层 - Vue 3 + Vite"]
+        Login["登录页面"]
+        Dashboard["工作台"]
+        DataAssets["数据资产管理"]
+        AuditLogs["审计日志"]
+        Compliance["合规自检"]
+        ComplianceGap["合规差距分析"]
+        SensitiveData["敏感数据识别"]
+        AccountManage["账号管理"]
+    end
+
+    subgraph Middleware["中间件层"]
+        AuthMW["JWT 认证中间件"]
+        RoleMW["RBAC 权限中间件"]
+        AuditMW["审计日志中间件"]
+        DataLevelMW["数据级别权限检查"]
+    end
+
+    subgraph Backend["后端服务 - Express"]
+        AuthAPI["认证服务<br/>/api/auth"]
+        AssetAPI["资产服务<br/>/api/assets"]
+        ApprovalAPI["审批服务<br/>/api/approvals"]
+        ComplianceAPI["合规服务<br/>/api/compliance"]
+        SensitiveAPI["敏感数据服务<br/>/api/sensitive"]
+        StorageAPI["存储服务<br/>/api/storage"]
+        AuditAPI["审计服务<br/>/api/audit"]
+        UserAPI["用户服务<br/>/api/users"]
+    end
+
+    subgraph Data["数据层 - MySQL"]
+        Users["用户表 users"]
+        DataAssetsDB["数据资产表 data_assets"]
+        Approvals["审批表 asset_approvals"]
+        ComplianceDB["合规扫描表 compliance_*"]
+        SensitiveDB["敏感数据表 sensitive_*"]
+        StorageDB["文件存储表 asset_storage"]
+        AuditDB["审计日志表 audit_logs"]
+        RiskAlerts["风险告警表 risk_alerts"]
+    end
+
+    Frontend -->|HTTP/HTTPS| Middleware
+    Middleware --> Backend
+    Backend --> Data
+
+    style Frontend fill:#1e3a5f,stroke:#3b82f6,stroke-width:2px
+    style Middleware fill:#3b1f5e,stroke:#8b5cf6,stroke-width:2px
+    style Backend fill:#1a3d2e,stroke:#22c55e,stroke-width:2px
+    style Data fill:#3d2e1a,stroke:#f59e0b,stroke-width:2px
+        </div>
+        <div class="legend">
+          <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>前端层</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#8b5cf6"></div>中间件层</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#22c55e"></div>后端服务</div>
+          <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>数据层</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-section" id="auth">
+      <div class="chart-card">
+        <h2>用户认证流程</h2>
+        <div class="desc">用户通过用户名密码登录，后端验证后签发 JWT Token，前端存储 Token 并在后续请求中携带，中间件验证 Token 有效性和角色权限。</div>
+        <div class="mermaid">
+flowchart TD
+    A["用户访问平台"] --> B{"已登录?"}
+    B -->|否| C["跳转登录页"]
+    B -->|是| D["进入工作台"]
+    C --> E["输入用户名和密码"]
+    E --> F["前端发送 POST /api/auth/login"]
+    F --> G{"用户名存在?"}
+    G -->|否| H["返回: 用户名或密码错误"]
+    G -->|是| I{"密码验证通过?"}
+    I -->|否| H
+    I -->|是| J["更新最后登录时间"]
+    J --> K["生成 JWT Token"]
+    K --> L["返回 Token + 用户信息"]
+    L --> M["前端存储 Token 到 Store"]
+    M --> D
+
+    D --> N["用户发起业务请求"]
+    N --> O["请求头携带 Bearer Token"]
+    O --> P["authenticateToken 中间件"]
+    P --> Q{"Token 有效?"}
+    Q -->|否| R["返回 401/403"]
+    Q -->|是| S{"需要角色检查?"}
+    S -->|是| T{"角色匹配?"}
+    T -->|否| U["返回 403 权限不足"]
+    T -->|是| V["执行业务逻辑"]
+    S -->|否| V
+    V --> W["审计日志记录"]
+    W --> X["返回响应"]
+
+    H --> E
+
+    style A fill:#1e3a5f,stroke:#3b82f6
+    style D fill:#1a3d2e,stroke:#22c55e
+    style K fill:#3b1f5e,stroke:#8b5cf6
+    style R fill:#5f1e1e,stroke:#ef4444
+    style U fill:#5f1e1e,stroke:#ef4444
+    style V fill:#1a3d2e,stroke:#22c55e
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h2>RBAC 角色权限模型</h2>
+        <div class="desc">系统采用基于角色的访问控制（RBAC），定义三种角色：管理员(admin)、普通员工(staff)、审计员(auditor)，各角色拥有不同的操作权限。</div>
+        <div class="mermaid">
+graph LR
+    subgraph Roles["角色"]
+        Admin["管理员 admin"]
+        Staff["普通员工 staff"]
+        Auditor["审计员 auditor"]
+    end
+
+    subgraph Permissions["权限"]
+        View["查看 view"]
+        Edit["编辑 edit"]
+        Delete["删除 delete"]
+        Export["导出 export"]
+        Audit["审计 audit"]
+    end
+
+    subgraph Pages["可访问页面"]
+        DashboardP["工作台"]
+        AssetsP["数据资产管理"]
+        AuditP["审计日志"]
+        ComplianceP["合规自检"]
+        GapP["合规差距分析"]
+        SensitiveP["敏感数据识别"]
+        AccountP["账号管理"]
+    end
+
+    Admin --> View & Edit & Delete & Export & Audit
+    Staff --> View & Edit
+    Auditor --> View & Audit
+
+    Admin --> DashboardP & AssetsP & AuditP & ComplianceP & GapP & SensitiveP & AccountP
+    Staff --> DashboardP & AssetsP
+    Auditor --> DashboardP & AuditP & ComplianceP & GapP & SensitiveP & AccountP
+
+    style Roles fill:#1e3a5f,stroke:#3b82f6,stroke-width:2px
+    style Permissions fill:#3b1f5e,stroke:#8b5cf6,stroke-width:2px
+    style Pages fill:#1a3d2e,stroke:#22c55e,stroke-width:2px
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-section" id="asset">
+      <div class="chart-card">
+        <h2>数据资产管理流程</h2>
+        <div class="desc">数据资产支持增删改查操作，其中普通员工(staff)修改资产需提交审批申请，管理员(admin)可直接修改或删除。审批流程确保数据变更的安全可控。</div>
+        <div class="mermaid">
+flowchart TD
+    A["用户进入数据资产管理"] --> B["查看资产列表<br/>GET /api/assets"]
+    B --> C{"选择操作"}
+
+    C -->|新增| D["填写资产信息<br/>名称/类型/密级/描述"]
+    D --> E{"角色检查"}
+    E -->|admin/staff| F["POST /api/assets<br/>创建资产"]
+    F --> G["资产创建成功"]
+
+    C -->|编辑| H{"当前角色"}
+    H -->|admin| I["直接修改资产<br/>PUT /api/assets/:id"]
+    I --> J["资产更新成功"]
+    H -->|staff| K["提交修改申请<br/>创建审批记录"]
+    K --> L["等待管理员审核"]
+
+    C -->|删除| M{"角色检查"}
+    M -->|admin| N["DELETE /api/assets/:id<br/>删除资产"]
+    N --> O["资产删除成功"]
+    M -->|staff/auditor| P["无权删除<br/>返回 403"]
+
+    L --> Q{"管理员审核"}
+    Q -->|通过| R["审批通过<br/>更新资产数据"]
+    Q -->|拒绝| S["审批拒绝<br/>资产保持不变"]
+
+    style A fill:#1e3a5f,stroke:#3b82f6
+    style G fill:#1a3d2e,stroke:#22c55e
+    style J fill:#1a3d2e,stroke:#22c55e
+    style O fill:#1a3d2e,stroke:#22c55e
+    style R fill:#1a3d2e,stroke:#22c55e
+    style P fill:#5f1e1e,stroke:#ef4444
+    style S fill:#5f3e1e,stroke:#f59e0b
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h2>资产审批流程</h2>
+        <div class="desc">普通员工修改数据资产时，系统自动创建审批申请，管理员可查看待审批列表并决定通过或拒绝，审批结果会记录到审计日志。</div>
+        <div class="mermaid">
+flowchart TD
+    A["staff 用户修改资产"] --> B["保存原始数据 & 提议数据"]
+    B --> C["创建审批记录<br/>POST /api/approvals"]
+    C --> D["状态: pending<br/>等待审核"]
+    D --> E["管理员查看待审批列表<br/>GET /api/approvals?status=pending"]
+
+    E --> F{"审核决策"}
+    F -->|通过| G["PUT /api/approvals/:id/approve"]
+    G --> H["将提议数据写入资产表"]
+    H --> I["状态: approved"]
+    I --> J["记录审计日志"]
+
+    F -->|拒绝| K["PUT /api/approvals/:id/reject"]
+    K --> L["资产数据保持不变"]
+    L --> M["状态: rejected"]
+    M --> N["记录审计日志"]
+
+    style A fill:#1e3a5f,stroke:#3b82f6
+    style D fill:#3b3e1e,stroke:#eab308
+    style I fill:#1a3d2e,stroke:#22c55e
+    style M fill:#5f1e1e,stroke:#ef4444
+    style J fill:#3b1f5e,stroke:#8b5cf6
+    style N fill:#3b1f5e,stroke:#8b5cf6
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-section" id="compliance">
+      <div class="chart-card">
+        <h2>合规自检流程</h2>
+        <div class="desc">合规自检通过多维度检查评估数据安全合规状态，包括 L4 级资产加密检查、员工高敏感数据访问检查、风险告警检查等，最终计算合规评分。</div>
+        <div class="mermaid">
+flowchart TD
+    A["管理员/审计员发起合规自检<br/>GET /api/compliance/check"] --> B["并行执行检查项"]
+
+    B --> C["检查1: L4级资产加密状态<br/>查询未加密的L4资产数量"]
+    B --> D["检查2: 员工敏感数据访问<br/>查询staff访问L3/L4数据记录"]
+    B --> E["检查3: 风险告警状态<br/>查询未处理的风险告警数量"]
+
+    C --> F["计算扣分<br/>未加密比例 × 30分"]
+    D --> G["计算扣分<br/>访问次数 × 5分 上限20分"]
+    E --> H["计算扣分<br/>告警数 × 3分 上限20分"]
+
+    F --> I["汇总合规评分<br/>100 - 扣分总和"]
+    G --> I
+    H --> I
+
+    I --> J{"合规评分"}
+    J -->|≥ 80| K["合规状态: 良好"]
+    J -->|60-79| L["合规状态: 需关注"]
+    J -->|< 60| M["合规状态: 风险"]
+
+    K --> N["生成风险提示列表"]
+    L --> N
+    M --> N
+
+    N --> O["返回合规报告<br/>评分 + 检查详情 + 风险提示"]
+
+    style A fill:#1e3a5f,stroke:#3b82f6
+    style K fill:#1a3d2e,stroke:#22c55e
+    style L fill:#3b3e1e,stroke:#eab308
+    style M fill:#5f1e1e,stroke:#ef4444
+    style O fill:#3b1f5e,stroke:#8b5cf6
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h2>合规差距分析流程</h2>
+        <div class="desc">合规差距分析通过扫描检查清单，逐项评估合规状态，生成差距报告，支持历史记录查看和报告导出。</div>
+        <div class="mermaid">
+flowchart TD
+    A["管理员/审计员进入合规差距分析"] --> B["获取合规自查清单<br/>GET /api/compliance/checklist"]
+    B --> C["展示检查项分类列表"]
+
+    C --> D["发起合规扫描<br/>POST /api/compliance/scan"]
+    D --> E["逐项检查合规状态"]
+    E --> F["记录扫描结果<br/>合规/不合规/待确认"]
+
+    F --> G["查看扫描结果<br/>GET /api/compliance/scan-results/:scanId"]
+    G --> H["可手动更新检查项状态<br/>PUT /api/compliance/scan-results/:id"]
+
+    H --> I["生成合规差距报告<br/>POST /api/compliance/reports/generate"]
+    I --> J["报告包含:<br/>合规项/不合规项/风险等级/证据"]
+
+    J --> K["查看报告列表<br/>GET /api/compliance/reports"]
+    K --> L["查看报告详情<br/>GET /api/compliance/reports/:id"]
+
+    C --> M["查看扫描历史<br/>GET /api/compliance/scan-history"]
+
+    style A fill:#1e3a5f,stroke:#3b82f6
+    style F fill:#3b3e1e,stroke:#eab308
+    style I fill:#3b1f5e,stroke:#8b5cf6
+    style J fill:#1a3d2e,stroke:#22c55e
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-section" id="sensitive">
+      <div class="chart-card">
+        <h2>敏感数据识别流程</h2>
+        <div class="desc">敏感数据识别通过预定义和自定义的正则规则，对数据资产进行扫描，识别出包含敏感信息（如身份证号、手机号、银行卡号等）的数据，并生成扫描报告。</div>
+        <div class="mermaid">
+flowchart TD
+    A["管理员/审计员进入敏感数据识别"] --> B["查看识别规则列表<br/>GET /api/sensitive/rules"]
+
+    B --> C{"规则管理"}
+    C -->|查看| D["按分类查看规则<br/>手机号/身份证/银行卡/..."]
+    C -->|新增| E["添加自定义规则<br/>POST /api/sensitive/rules<br/>名称+分类+正则表达式"]
+    C -->|编辑| F["更新规则<br/>PUT /api/sensitive/rules/:id"]
+    C -->|启禁| G["切换规则状态<br/>PUT /api/sensitive/rules/:id/toggle"]
+    C -->|删除| H["删除自定义规则<br/>DELETE /api/sensitive/rules/:id"]
+
+    B --> I["发起敏感数据扫描<br/>POST /api/sensitive/scan"]
+    I --> J{"指定规则?"}
+    J -->|是| K["使用指定规则扫描"]
+    J -->|否| L["使用所有启用规则扫描"]
+
+    K --> M["对数据资产逐项匹配正则"]
+    L --> M
+    M --> N["记录匹配结果<br/>命中规则/命中位置/样本数据"]
+
+    N --> O["查看扫描结果<br/>GET /api/sensitive/scan-results/:scanId"]
+    O --> P["查看扫描历史<br/>GET /api/sensitive/scan-history"]
+    O --> Q["查看统计数据<br/>GET /api/sensitive/statistics"]
+
+    style A fill:#1e3a5f,stroke:#3b82f6
+    style E fill:#3b1f5e,stroke:#8b5cf6
+    style M fill:#3b3e1e,stroke:#eab308
+    style N fill:#1a3d2e,stroke:#22c55e
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-section" id="storage">
+      <div class="chart-card">
+        <h2>文件存储管理流程</h2>
+        <div class="desc">文件存储支持上传 Excel/Word 文件和添加数据库表配置，管理员可设置文件权限控制不同角色的访问和下载，确保数据安全。</div>
+        <div class="mermaid">
+flowchart TD
+    A["用户进入文件存储管理"] --> B{"选择操作"}
+
+    B -->|上传文件| C["选择 Excel/Word 文件<br/>最大 50MB"]
+    C --> D["POST /api/storage/upload<br/>multer 处理文件上传"]
+    D --> E["文件按日期分目录存储"]
+    E --> F["记录文件信息到数据库"]
+
+    B -->|添加数据库表| G["填写表连接信息<br/>主机/端口/库名/表名/列"]
+    G --> H["POST /api/storage/database-table"]
+    H --> I["记录数据库表配置"]
+
+    B -->|查看文件| J["GET /api/storage/files<br/>按类型筛选/分页"]
+    J --> K["查看文件详情<br/>GET /api/storage/files/:id"]
+
+    B -->|下载文件| L["GET /api/storage/files/:id/download"]
+    L --> M{"权限检查"}
+    M -->|有权限| N["文件下载"]
+    M -->|无权限| O["返回 403"]
+
+    B -->|权限管理| P["管理员设置文件权限<br/>PUT /api/storage/files/:id/permissions"]
+    P --> Q["控制各角色访问/下载权限"]
+
+    B -->|关联资产| R["查看资产关联文件<br/>GET /api/storage/files/by-asset/:assetId"]
+
+    B -->|删除文件| S{"角色检查"}
+    S -->|admin| T["DELETE /api/storage/files/:id"]
+    T --> U["文件删除成功"]
+    S -->|其他| V["返回 403"]
+
+    style A fill:#1e3a5f,stroke:#3b82f6
+    style F fill:#1a3d2e,stroke:#22c55e
+    style I fill:#1a3d2e,stroke:#22c55e
+    style N fill:#1a3d2e,stroke:#22c55e
+    style O fill:#5f1e1e,stroke:#ef4444
+    style Q fill:#3b1f5e,stroke:#8b5cf6
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: 'dark',
+      themeVariables: {
+        primaryColor: '#1e3a5f',
+        primaryTextColor: '#e2e8f0',
+        primaryBorderColor: '#3b82f6',
+        lineColor: '#64748b',
+        secondaryColor: '#1a3d2e',
+        tertiaryColor: '#3b1f5e',
+        background: '#1e293b',
+        mainBkg: '#1e3a5f',
+        nodeBorder: '#3b82f6',
+        clusterBkg: '#1e293b',
+        clusterBorder: '#475569',
+        titleColor: '#f1f5f9',
+        edgeLabelBackground: '#1e293b',
+        fontSize: '14px'
+      },
+      flowchart: {
+        useMaxWidth: true,
+        htmlLabels: true,
+        curve: 'basis',
+        padding: 16
+      }
+    });
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.chart-section').forEach(s => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.target).classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
